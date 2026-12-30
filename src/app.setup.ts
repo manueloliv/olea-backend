@@ -17,12 +17,14 @@ export function configureApp(app: INestApplication): void {
 
   app.use(helmet());
 
-  // CORS restringido a CORS_ALLOWED_ORIGINS (separados por coma). Sin la
-  // variable se abre todo solo en desarrollo. Va antes de leer el body para
+  // CORS restringido a CORS_ALLOWED_ORIGINS (separados por coma) y a GitHub Pages.
+  // Sin la variable se abre todo solo en desarrollo. Va antes de leer el body para
   // que errores como el 413 también lleven las cabeceras CORS.
-  const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS?.split(',').map((o) => o.trim()).filter(Boolean);
+  const githubPagesOrigin = 'https://manueloliv.github.io';
+  const envOrigins = process.env.CORS_ALLOWED_ORIGINS?.split(',').map((o) => o.trim()).filter(Boolean);
+  const allowedOrigins = Array.from(new Set([...(envOrigins ?? []), githubPagesOrigin]));
   app.enableCors({
-    origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : !isProduction,
+    origin: allowedOrigins.length > 0 ? allowedOrigins : !isProduction,
     credentials: true,
   });
 
