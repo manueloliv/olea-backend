@@ -44,7 +44,7 @@ npm run migration:run
 - **Inyección SQL**: todo el acceso a datos usa TypeORM con parámetros bindeados (repositorios o `createQueryBuilder` con `:param`); nunca se concatenan strings en una query. La búsqueda de texto libre además escapa `%`/`_` para que no actúen como comodín de `ILIKE`.
 - **XSS / texto libre**: nombre, descripción y pasos de preparación escapan `<`/`>` al validar, para que un texto libre nunca pueda inyectar HTML si en el futuro se renderiza en una vista web (ej. la página pública de receta compartida).
 - **Cabeceras HTTP**: Helmet activado globalmente.
-- **CORS**: restringido a `CORS_ALLOWED_ORIGINS` más `https://manueloliv.github.io` (GitHub Pages).
+- **CORS**: restringido a `CORS_ALLOWED_ORIGINS` más `https://manueloliv.github.io` (GitHub Pages) y `https://keen-nasturtium-fd9d6e.netlify.app` (Netlify).
 - **Rate limiting**: global (100 req/min) + límites más estrictos en login/registro/recuperación de contraseña.
 - **Errores**: filtro global que en producción nunca expone stack traces ni mensajes internos de la base de datos — solo un mensaje genérico.
 - **Swagger**: deshabilitado automáticamente en producción salvo `ENABLE_SWAGGER=true`.

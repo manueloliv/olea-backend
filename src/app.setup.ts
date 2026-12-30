@@ -17,12 +17,12 @@ export function configureApp(app: INestApplication): void {
 
   app.use(helmet());
 
-  // CORS restringido a CORS_ALLOWED_ORIGINS (separados por coma) y a GitHub Pages.
+  // CORS restringido a CORS_ALLOWED_ORIGINS (separados por coma) y a los dominios públicos del frontend.
   // Sin la variable se abre todo solo en desarrollo. Va antes de leer el body para
   // que errores como el 413 también lleven las cabeceras CORS.
-  const githubPagesOrigin = 'https://manueloliv.github.io';
+  const frontendOrigins = ['https://manueloliv.github.io', 'https://keen-nasturtium-fd9d6e.netlify.app'];
   const envOrigins = process.env.CORS_ALLOWED_ORIGINS?.split(',').map((o) => o.trim()).filter(Boolean);
-  const allowedOrigins = Array.from(new Set([...(envOrigins ?? []), githubPagesOrigin]));
+  const allowedOrigins = Array.from(new Set([...(envOrigins ?? []), ...frontendOrigins]));
   app.enableCors({
     origin: allowedOrigins.length > 0 ? allowedOrigins : !isProduction,
     credentials: true,
