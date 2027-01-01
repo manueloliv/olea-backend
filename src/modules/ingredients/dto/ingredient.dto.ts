@@ -1,4 +1,4 @@
-import { IsOptional, MaxLength, MinLength } from 'class-validator';
+﻿import { IsOptional, MaxLength, MinLength } from 'class-validator';
 import { Trim } from '../../../common/validators/sanitize';
 
 export class CreateIngredientDto {
@@ -6,6 +6,12 @@ export class CreateIngredientDto {
   @MinLength(2)
   @MaxLength(80)
   name: string;
+
+  @IsOptional()
+  @Trim()
+  @MinLength(1)
+  @MaxLength(8)
+  emoji?: string;
 }
 
 export class UpdateIngredientDto {
@@ -14,4 +20,10 @@ export class UpdateIngredientDto {
   @MinLength(2)
   @MaxLength(80)
   name?: string;
+
+  @IsOptional()
+  @Trim()
+  @MinLength(1)
+  @MaxLength(8)
+  emoji?: string;
 }
